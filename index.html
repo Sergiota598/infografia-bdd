@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguridad en Bases de Datos — Infografía Interactiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E1A;
+  --surface:#111827;
+  --surface2:#1a2235;
+  --border:#1e2d45;
+  --accent:#3B82F6;
+  --accent2:#06B6D4;
+  --accent3:#8B5CF6;
+  --green:#10B981;
+  --amber:#F59E0B;
+  --red:#EF4444;
+  --text:#E2E8F0;
+  --muted:#64748B;
+  --font:'Space Grotesk',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;overflow-x:hidden}
+
+/* HEADER */
+.hero{
+  background:linear-gradient(135deg,#0f1f3d 0%,#0A0E1A 60%);
+  border-bottom:1px solid var(--border);
+  padding:3rem 2rem 2.5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(59,130,246,.15),transparent);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);
+  color:var(--accent);padding:4px 14px;border-radius:9999px;
+  font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:1.25rem;
+}
+.hero h1{
+  font-size:clamp(2rem,5vw,3.2rem);font-weight:700;
+  background:linear-gradient(135deg,#fff 0%,var(--accent2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1.15;margin-bottom:.75rem;
+}
+.hero p{color:var(--muted);font-size:1rem;max-width:540px;margin:0 auto}
+
+/* NAV */
+nav{
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+  padding:1.25rem 2rem;border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,14,26,.92);backdrop-filter:blur(12px);
+}
+.nav-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 18px;border-radius:9999px;
+  border:1px solid var(--border);background:transparent;
+  color:var(--muted);cursor:pointer;font-family:var(--font);
+  font-size:13px;font-weight:500;transition:all .2s;
+}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.nav-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.nav-btn svg{width:16px;height:16px}
+
+/* MAIN */
+main{max-width:960px;margin:0 auto;padding:2.5rem 1.5rem}
+.section{display:none;animation:fadeIn .3s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.section-heading{
+  font-size:1.05rem;font-weight:600;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.08em;
+  margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;
+}
+.section-heading::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:2.5rem}
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:1.25rem;
+  transition:border-color .2s,transform .2s;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 60%,rgba(255,255,255,.02));
+}
+.card:hover{border-color:rgba(59,130,246,.4);transform:translateY(-2px)}
+.card-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:.85rem;
+}
+.card-icon.blue{background:rgba(59,130,246,.12);color:var(--accent)}
+.card-icon.cyan{background:rgba(6,182,212,.12);color:var(--accent2)}
+.card-icon.green{background:rgba(16,185,129,.12);color:var(--green)}
+.card-icon.amber{background:rgba(245,158,11,.12);color:var(--amber)}
+.card-icon.red{background:rgba(239,68,68,.12);color:var(--red)}
+.card-icon.purple{background:rgba(139,92,246,.12);color:var(--accent3)}
+.badge{
+  display:inline-block;font-size:10px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 8px;border-radius:9999px;margin-bottom:.6rem;
+}
+.badge.blue{background:rgba(59,130,246,.15);color:var(--accent);border:1px solid rgba(59,130,246,.2)}
+.badge.green{background:rgba(16,185,129,.15);color:var(--green);border:1px solid rgba(16,185,129,.2)}
+.badge.amber{background:rgba(245,158,11,.15);color:var(--amber);border:1px solid rgba(245,158,11,.2)}
+.badge.red{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.badge.purple{background:rgba(139,92,246,.15);color:var(--accent3);border:1px solid rgba(139,92,246,.2)}
+.card h3{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:.4rem}
+.card p{font-size:.8rem;color:var(--muted);line-height:1.6}
+
+/* ACCORDION */
+.accordion{display:flex;flex-direction:column;gap:8px;margin-bottom:2.5rem}
+.acc-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.acc-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 18px;cursor:pointer;transition:background .15s;
+  font-size:.9rem;font-weight:500;color:var(--text);
+  user-select:none;
+}
+.acc-header:hover{background:var(--surface2)}
+.acc-header.open{color:var(--accent)}
+.acc-header .chevron{transition:transform .25s;color:var(--muted);flex-shrink:0}
+.acc-header.open .chevron{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.acc-body.open{max-height:600px}
+.acc-content{padding:0 18px 18px;font-size:.82rem;color:var(--muted);line-height:1.75;border-top:1px solid var(--border)}
+.acc-content p{margin-top:12px}
+.acc-content strong{color:var(--text);font-weight:600}
+
+/* CODE BLOCK */
+.code-block{
+  background:#060B14;border:1px solid var(--border);border-radius:10px;
+  padding:14px 16px;font-family:var(--mono);font-size:.75rem;
+  color:#7DD3FC;margin-top:10px;overflow-x:auto;line-height:1.7;
+  white-space:pre;
+}
+.code-comment{color:#3B5068}
+.code-keyword{color:#818CF8}
+.code-string{color:#34D399}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2rem;margin-bottom:2.5rem}
+.timeline::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--accent),var(--accent3))}
+.t-item{position:relative;margin-bottom:1.25rem}
+.t-dot{
+  position:absolute;left:-1.85rem;top:14px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--bg);
+  box-shadow:0 0 0 3px rgba(59,130,246,.25);
+}
+.t-content{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:14px 18px;
+}
+.t-content h4{font-size:.88rem;font-weight:600;color:var(--text);margin-bottom:.35rem}
+.t-content p{font-size:.8rem;color:var(--muted);line-height:1.6}
+.t-label{
+  display:inline-block;font-size:.68rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;
+  color:var(--accent2);margin-bottom:.4rem;
+}
+
+/* LINKS GRID */
+.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:2rem}
+.link-card{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;background:var(--surface);
+  border:1px solid var(--border);border-radius:12px;
+  text-decoration:none;transition:all .2s;cursor:pointer;
+}
+.link-card:hover{border-color:var(--accent);background:var(--surface2)}
+.link-card .link-icon{
+  width:36px;height:36px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.link-card span{font-size:.85rem;font-weight:600;color:var(--text);display:block}
+.link-card small{font-size:.72rem;color:var(--muted)}
+
+/* QUIZ */
+.quiz-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem}
+.quiz-counter{font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.25rem}
+.quiz-progress{height:3px;background:var(--border);border-radius:9999px;margin-bottom:1.5rem;overflow:hidden}
+.quiz-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:9999px;transition:width .4s ease}
+.quiz-q{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:1.25rem;line-height:1.5}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{
+  padding:12px 16px;background:transparent;
+  border:1px solid var(--border);border-radius:10px;
+  color:var(--muted);cursor:pointer;text-align:left;
+  font-family:var(--font);font-size:.85rem;transition:all .2s;
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent);color:var(--text);background:rgba(59,130,246,.05)}
+.quiz-opt.correct{background:rgba(16,185,129,.1);border-color:var(--green);color:var(--green)}
+.quiz-opt.wrong{background:rgba(239,68,68,.1);border-color:var(--red);color:var(--red)}
+.quiz-opt:disabled{cursor:default}
+.quiz-feedback{margin-top:1rem;padding:12px 16px;border-radius:10px;font-size:.82rem;line-height:1.6;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:var(--green)}
+.quiz-feedback.ko{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#FCA5A5}
+.btn-next{
+  margin-top:1.25rem;padding:10px 24px;
+  background:var(--accent);border:none;border-radius:9999px;
+  color:#fff;font-family:var(--font);font-size:.85rem;font-weight:600;
+  cursor:pointer;display:none;transition:background .2s;
+}
+.btn-next:hover{background:#2563EB}
+.quiz-end{text-align:center;padding:1rem 0}
+.quiz-end .score{font-size:3rem;font-weight:700;color:var(--accent);margin:1rem 0}
+.quiz-end p{font-size:.9rem;color:var(--muted);margin-bottom:1.25rem}
+
+/* INFO BOX */
+.info-box{
+  background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.2);
+  border-radius:12px;padding:14px 18px;margin-bottom:2rem;
+  font-size:.82rem;color:var(--muted);line-height:1.7;
+}
+.info-box strong{color:var(--accent)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hero h1{font-size:1.75rem}
+  nav{gap:6px}
+  .nav-btn{padding:7px 14px;font-size:12px}
+  main{padding:1.5rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Infografía Interactiva
+  </div>
+  <h1>Seguridad en Bases de Datos</h1>
+  <p>Recuperación de fallos, copias de seguridad, herramientas SGBD y comandos SQL</p>
+</div>
+
+<nav>
+  <button class="nav-btn active" onclick="show('fallos',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Fallos y Recuperación
+  </button>
+  <button class="nav-btn" onclick="show('copias',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+    Copias de Seguridad
+  </button>
+  <button class="nav-btn" onclick="show('herramientas',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+    Herramientas SGBD
+  </button>
+  <button class="nav-btn" onclick="show('comandos',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+    Comandos SQL
+  </button>
+  <button class="nav-btn" onclick="show('quiz',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Quiz
+  </button>
+</nav>
+
+<main>
+
+<!-- ===== FALLOS ===== -->
+<div id="sec-fallos" class="section active">
+  <p class="section-heading">Tipos de fallos en una base de datos</p>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon amber">⚡</div>
+      <span class="badge amber">Hardware</span>
+      <h3>Fallo de sistema</h3>
+      <p>Corte de energía, caída de CPU o fallo de RAM. Los datos en buffer no se vuelcan al disco. Se recupera con el log de transacciones (WAL).</p>
+    </div>
+    <div class="card">
+      <div class="card-icon red">💾</div>
+      <span class="badge red">Crítico</span>
+      <h3>Fallo de disco</h3>
+      <p>Sector defectuoso o fallo físico del dispositivo de almacenamiento. Requiere restaurar desde copia completa y reaplicar los logs.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon blue">📄</div>
+      <span class="badge blue">Software</span>
+      <h3>Error de transacción</h3>
+      <p>División por cero, violación de integridad referencial o error de aplicación. Se resuelve con ROLLBACK automático de la transacción.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon purple">🔒</div>
+      <span class="badge purple">Concurrencia</span>
+      <h3>Deadlock</h3>
+      <p>Bloqueo mutuo entre transacciones esperándose entre sí. El SGBD lo detecta y aborta la transacción de menor coste (victim selection).</p>
+    </div>
+  </div>
+
+  <p class="section-heading">Mecanismos de recuperación del SGBD</p>
+  <div class="accordion">
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>📋 &nbsp;Log de transacciones — Write-Ahead Log (WAL)</span>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p>Registro cronológico de todas las operaciones realizadas sobre la BD. El SGBD escribe el log <strong>antes</strong> de modificar los datos en disco (Write-Ahead).</p>
+          <p>Cada entrada contiene: identificador de transacción, operación realizada, nombre de tabla y atributo, <strong>valor anterior (UNDO)</strong> y <strong>valor nuevo (REDO)</strong>.</p>
+          <p>Permite <strong>deshacer transacciones no confirmadas</strong> (UNDO) y <strong>rehacer las confirmadas</strong> cuyos cambios no llegaron a disco (REDO).</p>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>📌 &nbsp;Checkpoints (puntos de control)</span>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p>El SGBD vuelca periódicamente los buffers de memoria al disco y anota un marcador (checkpoint) en el log.</p>
+          <p>Tras un fallo, la recuperación solo analiza el log desde el <strong>último checkpoint</strong>, reduciendo enormemente el tiempo de reinicio del sistema.</p>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>🔄 &nbsp;UNDO / REDO</span>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p><strong>UNDO</strong>: revierte los cambios de transacciones que <em>no habían confirmado</em> (sin COMMIT) cuando ocurrió el fallo. Las deja como si nunca hubieran existido.</p>
+          <p><strong>REDO</strong>: vuelve a aplicar los cambios de transacciones que <em>sí habían confirmado</em> pero cuyos datos no llegaron a escribirse en disco antes del fallo.</p>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>🗄️ &nbsp;RAID y almacenamiento redundante</span>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p>Tecnología de discos que replica datos en múltiples unidades. <strong>RAID 1</strong> (espejo) duplica todos los datos. <strong>RAID 5/6</strong> usa paridad distribuida para tolerar fallos de 1 o 2 discos sin pérdida de información.</p>
+          <p>Complementa al sistema de backups pero <strong>no lo sustituye</strong>: RAID protege ante fallos de hardware, no ante borrados accidentales o corrupción lógica.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COPIAS ===== -->
+<div id="sec-copias" class="section">
+  <p class="section-heading">Tipos de copia de seguridad</p>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon blue">🗄️</div>
+      <span class="badge blue">Full</span>
+      <h3>Copia completa</h3>
+      <p>Respalda toda la base de datos. Restauración más rápida y sencilla. Mayor tiempo de ejecución y espacio en disco. Es la base de cualquier estrategia.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon green">➕</div>
+      <span class="badge green">Incremental</span>
+      <h3>Copia incremental</h3>
+      <p>Solo guarda los cambios desde la última copia (full o incremental anterior). Rápida y ligera. Restauración lenta: necesita full + todos los incrementales en orden.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon amber">📊</div>
+      <span class="badge amber">Diferencial</span>
+      <h3>Copia diferencial</h3>
+      <p>Guarda los cambios acumulados desde la última copia completa. Equilibrio entre tamaño y velocidad de restauración: full + último diferencial.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon purple">📜</div>
+      <span class="badge purple">Log</span>
+      <h3>Backup del log</h3>
+      <p>Respalda el log de transacciones. Habilita la recuperación punto-en-el-tiempo (PITR). Granularidad máxima pero requiere modo de recuperación completa.</p>
+    </div>
+  </div>
+
+  <p class="section-heading">Planificación — Estrategia 3-2-1</p>
+  <div class="info-box">
+    <strong>Regla 3-2-1:</strong> mantén <strong>3</strong> copias de los datos, en <strong>2</strong> soportes físicos distintos, con <strong>1</strong> copia fuera de las instalaciones (offsite o nube). Esta estrategia protege ante fallos de hardware, desastres locales y errores humanos.
+  </div>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-content">
+        <div class="t-label">Semanal</div>
+        <h4>Copia completa (Full backup)</h4>
+        <p>Generalmente el domingo por la noche. Punto de partida para restauraciones. Se conservan al menos 3-4 semanas de historico.</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-content">
+        <div class="t-label">Diario</div>
+        <h4>Copias diferenciales o incrementales</h4>
+        <p>Lunes a sábado. Las diferenciales son preferibles si se prioriza la velocidad de restauración; las incrementales si se prioriza el espacio.</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-content">
+        <div class="t-label">Cada hora</div>
+        <h4>Backup del log de transacciones</h4>
+        <p>Permite recuperación punto-en-el-tiempo. Minimiza el RPO (Recovery Point Objective) a minutos u horas.</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-content">
+        <div class="t-label">Periódico</div>
+        <h4>Prueba de restauración</h4>
+        <p>Un backup no verificado no es un backup fiable. Realizar restauraciones de prueba mensualmente o tras cambios importantes en la BD.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HERRAMIENTAS ===== -->
+<div id="sec-herramientas" class="section">
+  <p class="section-heading">Herramientas gráficas por SGBD</p>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon blue">🪟</div>
+      <span class="badge blue">SQL Server</span>
+      <h3>SQL Server Management Studio (SSMS)</h3>
+      <p>Asistente visual de backup y restauración. Planificación con el Agente SQL Server. Historial de backups y verificación de integridad.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon green">🐬</div>
+      <span class="badge green">MySQL / MariaDB</span>
+      <h3>MySQL Workbench</h3>
+      <p>Módulos Data Export e Data Import. Genera dumps en SQL. Compatible con todas las versiones de MySQL. Soporte para exportar esquemas y datos por separado.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon blue">🐘</div>
+      <span class="badge blue">PostgreSQL</span>
+      <h3>pgAdmin 4</h3>
+      <p>Interfaz web/escritorio para lanzar pg_dump y pg_restore con asistente visual. Permite seleccionar formato de salida (custom, tar, SQL plano).</p>
+    </div>
+    <div class="card">
+      <div class="card-icon amber">🔴</div>
+      <span class="badge amber">Oracle</span>
+      <h3>Oracle Enterprise Manager + RMAN</h3>
+      <p>Interfaz gráfica integrada para Recovery Manager. Gestión de catálogos de backup, políticas de retención y restauraciones automatizadas.</p>
+    </div>
+  </div>
+
+  <p class="section-heading">Documentación oficial</p>
+  <div class="links-grid">
+    <a class="link-card" href="https://docs.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases" target="_blank">
+      <div class="link-icon" style="background:rgba(59,130,246,.1)">📘</div>
+      <div><span>SQL Server Backup</span><small>docs.microsoft.com ↗</small></div>
+    </a>
+    <a class="link-card" href="https://dev.mysql.com/doc/refman/8.0/en/backup-and-recovery.html" target="_blank">
+      <div class="link-icon" style="background:rgba(16,185,129,.1)">📗</div>
+      <div><span>MySQL Backup &amp; Recovery</span><small>dev.mysql.com ↗</small></div>
+    </a>
+    <a class="link-card" href="https://www.postgresql.org/docs/current/backup.html" target="_blank">
+      <div class="link-icon" style="background:rgba(6,182,212,.1)">📘</div>
+      <div><span>PostgreSQL Backup</span><small>postgresql.org ↗</small></div>
+    </a>
+    <a class="link-card" href="https://docs.oracle.com/en/database/oracle/oracle-database/21/rcmrf/" target="_blank">
+      <div class="link-icon" style="background:rgba(245,158,11,.1)">📙</div>
+      <div><span>Oracle RMAN Reference</span><small>docs.oracle.com ↗</small></div>
+    </a>
+  </div>
+</div>
+
+<!-- ===== COMANDOS ===== -->
+<div id="sec-comandos" class="section">
+  <p class="section-heading">Sentencias y comandos por SGBD</p>
+  <div class="accordion">
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>🪟 &nbsp;SQL Server — BACKUP DATABASE / RESTORE DATABASE</span>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p><strong>Copia completa:</strong></p>
+          <div class="code-block"><span class="code-keyword">BACKUP DATABASE</span> MiBD
+<span class="code-keyword">TO DISK</span> = <span class="code-string">'C:\Backups\MiBD_full.bak'</span>
+<span class="code-keyword">WITH</span> FORMAT, INIT,
+     NAME = <span class="code-string">'Backup completo MiBD'</span>,
+     COMPRESSION;</div>
+          <p><strong>Copia diferencial:</strong></p>
+          <div class="code-block"><span class="code-keyword">BACKUP DATABASE</span> MiBD
+<span class="code-keyword">TO DISK</span> = <span class="code-string">'C:\Backups\MiBD_diff.bak'</span>
+<span class="code-keyword">WITH</span> DIFFERENTIAL;</div>
+          <p><strong>Backup del log de transacciones:</strong></p>
+          <div class="code-block"><span class="code-keyword">BACKUP LOG</span> MiBD
+<span class="code-keyword">TO DISK</span> = <span class="code-string">'C:\Backups\MiBD_log.bak'</span>;</div>
+          <p><strong>Restauración completa:</strong></p>
+          <div class="code-block"><span class="code-keyword">RESTORE DATABASE</span> MiBD
+<span class="code-keyword">FROM DISK</span> = <span class="code-string">'C:\Backups\MiBD_full.bak'</span>
+<span class="code-keyword">WITH</span> NORECOVERY;  <span class="code-comment">-- permite aplicar el diferencial después</span>
+
+<span class="code-keyword">RESTORE DATABASE</span> MiBD
+<span class="code-keyword">FROM DISK</span> = <span class="code-string">'C:\Backups\MiBD_diff.bak'</span>
+<span class="code-keyword">WITH</span> RECOVERY;   <span class="code-comment">-- finaliza la restauración</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>🐬 &nbsp;MySQL — mysqldump / mysql</span>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p><strong>Exportar una base de datos:</strong></p>
+          <div class="code-block">mysqldump -u root -p MiBD > backup.sql</div>
+          <p><strong>Exportar todas las bases de datos:</strong></p>
+          <div class="code-block">mysqldump -u root -p --all-databases \
+  --single-transaction > all_dbs.sql</div>
+          <p><strong>Exportar solo la estructura (sin datos):</strong></p>
+          <div class="code-block">mysqldump -u root -p --no-data MiBD > esquema.sql</div>
+          <p><strong>Restaurar:</strong></p>
+          <div class="code-block">mysql -u root -p MiBD &lt; backup.sql</div>
+          <p><strong>Copias binarias con mysqlbackup (MySQL Enterprise):</strong></p>
+          <div class="code-block">mysqlbackup --user=root --password \
+  --backup-dir=/backup backup-and-apply-log</div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>🐘 &nbsp;PostgreSQL — pg_dump / pg_restore</span>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p><strong>Exportar en formato custom (comprimido, recomendado):</strong></p>
+          <div class="code-block">pg_dump -U postgres -Fc MiBD -f backup.dump</div>
+          <p><strong>Exportar como SQL plano:</strong></p>
+          <div class="code-block">pg_dump -U postgres MiBD > backup.sql</div>
+          <p><strong>Exportar todas las bases de datos:</strong></p>
+          <div class="code-block">pg_dumpall -U postgres > all_dbs.sql</div>
+          <p><strong>Restaurar formato custom:</strong></p>
+          <div class="code-block">pg_restore -U postgres -d MiBD -Fc backup.dump</div>
+          <p><strong>Restaurar SQL plano:</strong></p>
+          <div class="code-block">psql -U postgres -d MiBD -f backup.sql</div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <span>🔴 &nbsp;Oracle — RMAN (Recovery Manager)</span>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <p><strong>Conectar a RMAN:</strong></p>
+          <div class="code-block">rman TARGET /</div>
+          <p><strong>Copia completa de la BD + archivos de log:</strong></p>
+          <div class="code-block">RMAN> BACKUP DATABASE PLUS ARCHIVELOG;</div>
+          <p><strong>Copia incremental nivel 0 (equivale a full para RMAN):</strong></p>
+          <div class="code-block">RMAN> BACKUP INCREMENTAL LEVEL 0 DATABASE;</div>
+          <p><strong>Copia incremental nivel 1 (cambios desde nivel 0):</strong></p>
+          <div class="code-block">RMAN> BACKUP INCREMENTAL LEVEL 1 DATABASE;</div>
+          <p><strong>Restaurar y recuperar la BD completa:</strong></p>
+          <div class="code-block">RMAN> RESTORE DATABASE;
+RMAN> RECOVER DATABASE;
+RMAN> ALTER DATABASE OPEN RESETLOGS;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="sec-quiz" class="section">
+  <p class="section-heading">Autoevaluación</p>
+  <div class="quiz-wrap" id="quiz-wrap"></div>
+</div>
+
+</main>
+
+<script>
+const qs=[
+  {q:"¿Qué tipo de backup solo guarda los cambios acumulados desde la última copia completa?",opts:["Backup completo (Full)","Backup incremental","Backup diferencial","Backup del log de transacciones"],ans:2,exp:"El backup diferencial guarda todos los cambios desde la última copia completa. Para restaurar solo necesitas el full más el último diferencial, a diferencia del incremental que requiere toda la cadena."},
+  {q:"¿Qué significa el acrónimo WAL en el contexto de la recuperación de bases de datos?",opts:["Wide Area Log","Write-Ahead Log","Web Application Layer","Weighted Archive List"],ans:1,exp:"Write-Ahead Log: el SGBD escribe en el diario de transacciones ANTES de modificar los datos en disco. Esto garantiza que siempre haya información suficiente para recuperar la BD ante cualquier fallo."},
+  {q:"¿Qué operación del SGBD deshace transacciones que NO llegaron a hacer COMMIT antes del fallo?",opts:["REDO","CHECKPOINT","UNDO","ROLLFORWARD"],ans:2,exp:"UNDO revierte los cambios de transacciones no confirmadas al momento del fallo, devolviendo la BD a un estado consistente anterior. REDO hace lo contrario: vuelve a aplicar las transacciones confirmadas cuyos datos no llegaron a disco."},
+  {q:"¿Qué herramienta de línea de comandos usa PostgreSQL para realizar copias de seguridad lógicas?",opts:["mysqldump","exp/expdp","pg_dump","sqlbackup"],ans:2,exp:"pg_dump es la utilidad nativa de PostgreSQL para exportar bases de datos. Admite varios formatos de salida (-Fc para custom comprimido, -Ft para tar, SQL plano por defecto) y se combina con pg_restore o psql para la restauración."},
+  {q:"Según la regla 3-2-1, ¿cuántas copias deben almacenarse en una ubicación remota o nube?",opts:["3","2","1","Al menos 2"],ans:2,exp:"La regla 3-2-1 establece: 3 copias de los datos, en 2 soportes físicos distintos, con AL MENOS 1 copia fuera de las instalaciones (offsite o en la nube). Esto protege ante desastres locales como incendios o inundaciones."},
+  {q:"¿Qué mecanismo del SGBD reduce el tiempo de recuperación al limitar la cantidad de log que hay que analizar tras un fallo?",opts:["El índice de recuperación","El CHECKPOINT","El UNDO tablespace","La replicación"],ans:1,exp:"Los CHECKPOINTS marcan el momento en que el SGBD ha volcado todos los buffers al disco. Tras un fallo, solo hay que analizar el log desde el último checkpoint, lo que reduce enormemente el tiempo de arranque y recuperación."}
+];
+let cur=0,answered=false;
+function renderQ(){
+  const w=document.getElementById('quiz-wrap');
+  if(cur>=qs.length){
+    w.innerHTML=`<div class="quiz-end"><div style="font-size:2.5rem">🎓</div><div class="score">${qs.length}/${qs.length}</div><p>¡Has completado el quiz! Repasa las secciones que necesites.</p><button class="btn-next" style="display:inline-block" onclick="cur=0;answered=false;renderQ()">Volver a empezar</button></div>`;
+    return;
+  }
+  const q=qs[cur];
+  const pct=Math.round((cur/qs.length)*100);
+  w.innerHTML=`
+    <div class="quiz-counter">Pregunta ${cur+1} de ${qs.length}</div>
+    <div class="quiz-progress"><div class="quiz-bar" style="width:${pct}%"></div></div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,i)=>`<button class="quiz-opt" id="opt${i}" onclick="answer(${i})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qfb"></div>
+    <button class="btn-next" id="btn-next" onclick="cur++;answered=false;renderQ()">Siguiente →</button>`;
+}
+function answer(i){
+  if(answered)return;
+  answered=true;
+  const q=qs[cur];
+  q.opts.forEach((_,idx)=>{
+    const b=document.getElementById('opt'+idx);
+    b.disabled=true;
+    if(idx===q.ans)b.classList.add('correct');
+    else if(idx===i)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('qfb');
+  fb.className='quiz-feedback show '+(i===q.ans?'ok':'ko');
+  fb.textContent=(i===q.ans?'✓ Correcto — ':'✗ Incorrecto — ')+q.exp;
+  document.getElementById('btn-next').style.display='inline-block';
+}
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='quiz'){cur=0;answered=false;renderQ();}
+}
+function toggleAcc(header){
+  const body=header.nextElementSibling;
+  const isOpen=body.classList.contains('open');
+  document.querySelectorAll('.acc-body.open').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.acc-header.open').forEach(h=>h.classList.remove('open'));
+  if(!isOpen){body.classList.add('open');header.classList.add('open');}
+}
+</script>
+</body>
+</html>
